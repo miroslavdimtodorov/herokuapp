@@ -20,6 +20,10 @@ class LoginPage extends Page {
         return $('#flash');
     }
 
+    get homeLink(): ChainablePromiseElement {
+    return $('a.home-link');
+}
+
     public async login(userName: string, password: string) {
         await this.userNameField.setValue(userName);
         await this.passwordField.setValue(password);

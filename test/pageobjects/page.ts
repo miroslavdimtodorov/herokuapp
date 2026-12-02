@@ -1,18 +1,16 @@
+
 import { browser } from '@wdio/globals'
 
 /**
-* main page object containing all methods, selectors and functionality
-* that is shared across all page objects
-*/
+ * Main page object containing shared methods,
+ * selectors and functionality used across page objects.
+ */
 export default class Page {
     /**
-    * Opens a sub page of the page
-    * @param path path of the sub page (e.g. /path/to/page.html)
-    * @returns the browsing context of the opened page. Needed for frames:
-    * `const page = await somePage.open(); const frame = await page.frame({ selector: '...' });`
-    */
+     * Opens a subpage using the provided path.
+     * @param path - Path of the page to open (e.g. /login).
+     */
     public open(path: string) {
         return browser.url(`/${path}`)
     };
-
 }
